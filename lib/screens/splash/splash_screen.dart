@@ -25,7 +25,7 @@ class _SplashScreenState extends State<SplashScreen>
     _scale = Tween(begin: 0.85, end: 1.0)
         .animate(CurvedAnimation(parent: _ctrl, curve: Curves.easeOutBack));
     _ctrl.forward();
-    Future.delayed(const Duration(seconds: 3), () {
+    Future.delayed(const Duration(seconds: 25), () {
       if (mounted) widget.onFinish();
     });
   }

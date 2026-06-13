@@ -9,7 +9,22 @@ class DashboardScreen extends StatelessWidget {
   final Function(String) onGoToTab;
   final Function(Map<String, String>) onGoToDetail;
   const DashboardScreen(
-      {super.key, required this.onGoToTab, required this.onGoToDetail});
+      {super.key, required this.onGoToTab, 
+      required this.onGoToDetail});
+
+  String _getGreeting() {
+    final hour = DateTime.now().hour;
+
+    if (hour >= 5 && hour < 11) {
+      return 'Selamat pagi, 🌅';
+    } else if (hour >= 11 && hour < 15) {
+      return 'Selamat siang, ☀️';
+    } else if (hour >= 15 && hour < 18) {
+      return 'Selamat sore, 🌤️';
+    } else {
+      return 'Selamat malam, 🌙';
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -44,7 +59,8 @@ class DashboardScreen extends StatelessWidget {
                     lokasi: j.lokasi,
                     statusLabel: sc['label'],
                     statusColor: sc['color'],
-                    onTap: () => onGoToDetail({'type': 'jadwalDetail', 'id': j.id}),
+                    onTap: () =>
+                        onGoToDetail({'type': 'jadwalDetail', 'id': j.id}),
                   );
                 }),
               if (todayJadwal.length > 2)
@@ -87,12 +103,12 @@ class DashboardScreen extends StatelessWidget {
         Expanded(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
-            children: const [
-              Text('Selamat pagi, 🔥',
-                  style: TextStyle(
+            children: [
+              Text(_getGreeting(),
+                  style: const TextStyle(
                       color: AppColors.textSecondary, fontSize: 13)),
-              SizedBox(height: 2),
-              Text('Staf Admin',
+              const SizedBox(height: 2),
+              const Text('Staf Admin',
                   style: TextStyle(
                     color: AppColors.textPrimary,
                     fontSize: 22,
@@ -116,10 +132,26 @@ class DashboardScreen extends StatelessWidget {
 
   Widget _buildStatGrid(AppProvider data) {
     final stats = [
-      {'value': data.jadwalList.length, 'label': 'Jadwal aktif', 'color': AppColors.primaryRed},
-      {'value': data.invoicePending, 'label': 'Invoice pending', 'color': const Color(0xFFFF9800)},
-      {'value': data.jatuhTempo, 'label': 'Jatuh tempo', 'color': AppColors.primaryRed},
-      {'value': data.arsipBulanIni, 'label': 'Arsip bulan ini', 'color': const Color(0xFF2196F3)},
+      {
+        'value': data.jadwalList.length,
+        'label': 'Jadwal aktif',
+        'color': AppColors.primaryRed
+      },
+      {
+        'value': data.invoicePending,
+        'label': 'Invoice pending',
+        'color': const Color(0xFFFF9800)
+      },
+      {
+        'value': data.jatuhTempo,
+        'label': 'Jatuh tempo',
+        'color': AppColors.primaryRed
+      },
+      {
+        'value': data.arsipBulanIni,
+        'label': 'Arsip bulan ini',
+        'color': const Color(0xFF2196F3)
+      },
     ];
     return GridView.count(
       crossAxisCount: 2,
@@ -132,8 +164,7 @@ class DashboardScreen extends StatelessWidget {
         return Container(
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
           decoration: BoxDecoration(
-              color: AppColors.bgCard,
-              borderRadius: BorderRadius.circular(12)),
+              color: AppColors.bgCard, borderRadius: BorderRadius.circular(12)),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             mainAxisAlignment: MainAxisAlignment.center,
@@ -177,8 +208,7 @@ class _JadwalCard extends StatelessWidget {
         margin: const EdgeInsets.only(bottom: 10),
         padding: const EdgeInsets.all(14),
         decoration: BoxDecoration(
-            color: AppColors.bgCard,
-            borderRadius: BorderRadius.circular(12)),
+            color: AppColors.bgCard, borderRadius: BorderRadius.circular(12)),
         child: Row(
           children: [
             Expanded(
@@ -237,8 +267,7 @@ class _InvoiceDueCard extends StatelessWidget {
         margin: const EdgeInsets.only(bottom: 10),
         padding: const EdgeInsets.all(14),
         decoration: BoxDecoration(
-            color: AppColors.bgCard,
-            borderRadius: BorderRadius.circular(12)),
+            color: AppColors.bgCard, borderRadius: BorderRadius.circular(12)),
         child: Row(
           children: [
             Expanded(
